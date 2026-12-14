@@ -9,11 +9,13 @@ services:
     networks:
       - internal_network
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'postgres']
+      test: ['CMD', 'pg_isready', '-U', 'mastodon', '-d', 'mastodon_production']
     volumes:
       - ./postgres14:/var/lib/postgresql/data
     environment:
-      - 'POSTGRES_HOST_AUTH_METHOD=trust'
+      POSTGRES_USER: mastodon
+      POSTGRES_DB: mastodon_production
+      POSTGRES_PASSWORD: ${DB_PASS:?DB_PASS must be set}
 
   redis:
     restart: always
