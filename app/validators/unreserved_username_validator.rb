@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 class UnreservedUsernameValidator < ActiveModel::Validator
-  ALWAYS_RESERVED_USERNAMES = %w(
-    longwhile
-    deleted
-  ).freeze
+  ALWAYS_RESERVED_USERNAMES = [
+    PublicFeed::ANNOUNCEMENT_USERNAME,
+    'deleted',
+  ].freeze
 
   def validate(account)
     @username = account.username

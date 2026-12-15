@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class PublicFeed
-  ANNOUNCEMENT_USERNAME = 'longwhile'
+  ANNOUNCEMENT_USERNAME = (ENV['ANNOUNCEMENT_USERNAME'].presence || 'longwhile').strip.downcase.freeze
   ANNOUNCEMENT_VISIBILITIES = %w(unlisted private).freeze
 
   # @param [Account] account
@@ -115,10 +115,10 @@ class PublicFeed
 
   def standard_public_scope(base_scope)
     scope = visible_authors_scope(base_scope)
-            .where(
-              visibility: [Status.visibilities.fetch('private'), Status.visibilities.fetch('unlisted')]
-            )
-            .where(reblog_author_visible_sql)
+      .where(
+        visibility: [Status.visibilities.fetch('private'), Status.visibilities.fetch('unlisted')]
+      )
+      .where(reblog_author_visible_sql)
 
     exclude_mentioning_statuses? ? scope.where(WITHOUT_MENTIONS_SQL) : scope
   end
@@ -127,13 +127,13 @@ class PublicFeed
     mentioned_ids = Mention.active.where(account_id: account.id).select(:status_id)
 
     scope = visible_authors_scope(base_scope)
-            .where(
-              visibility: [
-                Status.visibilities.fetch('private'),
-                Status.visibilities.fetch('unlisted'),
-              ]
-            )
-            .where.not(id: mentioned_ids)
+      .where(
+        visibility: [
+          Status.visibilities.fetch('private'),
+          Status.visibilities.fetch('unlisted'),
+        ]
+      )
+      .where.not(id: mentioned_ids)
 
     exclude_mentioning_statuses? ? scope.where(WITHOUT_MENTIONS_SQL) : scope
   end
@@ -162,10 +162,10 @@ class PublicFeed
 
   def visible_author_ids_sql
     @visible_author_ids_sql ||= Account
-                                .where(id: followed_ids)
-                                .or(Account.where(id: visible_account_ids))
-                                .select(:id)
-                                .to_sql
+      .where(id: followed_ids)
+      .or(Account.where(id: visible_account_ids))
+      .select(:id)
+      .to_sql
   end
 
   def author_visible_sql(table)
