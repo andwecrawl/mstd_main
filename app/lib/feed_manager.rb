@@ -338,6 +338,8 @@ class FeedManager
 
       trim(:home, account.id)
     end
+
+    populate_announcements_into_home(account, limit, aggregate)
   end
 
   # Populate list feed of account from scratch
@@ -648,6 +650,26 @@ class FeedManager
   # @param [Array<Status>] statuses
   # @param [List] list
   # @return [Hash]
+  # Announcement account posts reach every local user, but fan-out only covers
+  # recently active users, so rebuild them into home feeds as well
+  def populate_announcements_into_home(account, limit, aggregate)
+    announcement_account = PublicFeed.announcement_account
+    return if announcement_account.nil? || announcement_account.id == account.id || account.following?(announcement_account)
+
+    statuses = announcement_account.statuses.where(visibility: PublicFeed::ANNOUNCEMENT_VISIBILITIES, reblog_of_id: nil).limit(limit).to_a
+    return if statuses.empty?
+
+    crutches = build_crutches(account.id, statuses)
+
+    statuses.each do |status|
+      next if filter_from_home(status, account.id, crutches)
+
+      add_to_feed(:home, account.id, status, aggregate_reblogs: aggregate)
+    end
+
+    trim(:home, account.id)
+  end
+
   def build_crutches(receiver_id, statuses, list: nil)
     crutches = {}
 
