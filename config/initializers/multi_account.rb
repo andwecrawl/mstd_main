@@ -23,11 +23,11 @@ multi_account_settings =
   end
 
 config_from_env = {
-  'client_id' => ENV['MA_MULTI_ACCOUNT_CLIENT_ID'],
-  'client_secret' => ENV['MA_MULTI_ACCOUNT_CLIENT_SECRET'],
-  'redirect_uri' => ENV['MA_MULTI_ACCOUNT_REDIRECT_URI'],
-  'retain_tokens' => ENV['MA_MULTI_ACCOUNT_RETAIN_TOKENS'],
-  'refresh_flow' => ENV['MA_MULTI_ACCOUNT_REFRESH_FLOW'],
+  'client_id' => ENV.fetch('MA_MULTI_ACCOUNT_CLIENT_ID', nil),
+  'client_secret' => ENV.fetch('MA_MULTI_ACCOUNT_CLIENT_SECRET', nil),
+  'redirect_uri' => ENV.fetch('MA_MULTI_ACCOUNT_REDIRECT_URI', nil),
+  'retain_tokens' => ENV.fetch('MA_MULTI_ACCOUNT_RETAIN_TOKENS', nil),
+  'refresh_flow' => ENV.fetch('MA_MULTI_ACCOUNT_REFRESH_FLOW', nil),
 }.reject { |_k, v| v.nil? || v.to_s.strip.empty? }
 
 merged_config = multi_account_settings.merge(config_from_env)
@@ -37,10 +37,11 @@ Rails.configuration.x.multi_account =
 
 boolean_cast = ActiveModel::Type::Boolean.new
 retain_raw = Rails.configuration.x.multi_account[:retain_tokens]
-retain_val = (retain_raw.is_a?(String) && retain_raw.strip.empty?) ? nil : boolean_cast.cast(retain_raw)
-Rails.configuration.x.multi_account[:retain_tokens] = retain_val.nil? ? true : retain_val
+retain_val = retain_raw.is_a?(String) && retain_raw.strip.empty? ? nil : boolean_cast.cast(retain_raw)
+Rails.configuration.x.multi_account[:retain_tokens] = retain_val.nil? || retain_val
 refresh_raw = Rails.configuration.x.multi_account[:refresh_flow]
-refresh_val = (refresh_raw.is_a?(String) && refresh_raw.strip.empty?) ? nil : boolean_cast.cast(refresh_raw)
-Rails.configuration.x.multi_account[:refresh_flow] = refresh_val.nil? ? true : refresh_val
+refresh_val = refresh_raw.is_a?(String) && refresh_raw.strip.empty? ? nil : boolean_cast.cast(refresh_raw)
+Rails.configuration.x.multi_account[:refresh_flow] = refresh_val.nil? || refresh_val
 
-raise 'Missing multi-account config: redirect_uri. Please set MA_MULTI_ACCOUNT_REDIRECT_URI environment variable or configure settings.' if Rails.configuration.x.multi_account[:redirect_uri].blank?
+# Asset precompilation (e.g. Docker image builds) boots Rails without runtime configuration
+raise 'Missing multi-account config: redirect_uri. Please set MA_MULTI_ACCOUNT_REDIRECT_URI environment variable or configure settings.' if Rails.configuration.x.multi_account[:redirect_uri].blank? && ENV['SECRET_KEY_BASE_DUMMY'].blank?
