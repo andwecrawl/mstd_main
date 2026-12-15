@@ -4,7 +4,7 @@ export const messages = defineMessages({
   title: { id: 'thread_capture.title', defaultMessage: 'Capture conversation' },
   footer: {
     id: 'thread_capture.footer',
-    defaultMessage: 'Mastodon Longwhile Edition {domain}',
+    defaultMessage: 'Nexus:0 {domain}',
   },
   rangeLabel: { id: 'thread_capture.range', defaultMessage: 'Range' },
   rangeThread: {

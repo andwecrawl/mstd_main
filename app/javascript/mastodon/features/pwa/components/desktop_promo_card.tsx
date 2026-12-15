@@ -15,8 +15,6 @@ import {
 } from '../desktop_promo';
 import { useInstalledMark } from '../use_record_install';
 
-const EDITION_URL = 'https://kre.pe/QTRx';
-
 const messages = defineMessages({
   close: { id: 'pwa.desktop_promo.close', defaultMessage: 'Close' },
   qr: {
@@ -65,17 +63,12 @@ export const DesktopPromoCard: React.FC = () => {
             defaultMessage='{edition} works as a mobile web app.'
             values={{
               edition: (
-                <a
-                  className='desktop-promo__edition'
-                  href={EDITION_URL}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
+                <span className='desktop-promo__edition'>
                   <FormattedMessage
                     id='pwa.desktop_promo.edition'
-                    defaultMessage='Longwhile Edition'
+                    defaultMessage='Nexus:0'
                   />
-                </a>
+                </span>
               ),
             }}
           />

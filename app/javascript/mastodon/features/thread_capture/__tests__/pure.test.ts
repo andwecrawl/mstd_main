@@ -101,21 +101,21 @@ describe('anonymize', () => {
 
 describe('captureFileName', () => {
   it('names a single capture after the post', () => {
-    expect(captureFileName('113', 'png')).toBe('longwhile-thread-113.png');
-    expect(captureFileName('113', 'html')).toBe('longwhile-thread-113.html');
+    expect(captureFileName('113', 'png')).toBe('nexuszero-thread-113.png');
+    expect(captureFileName('113', 'html')).toBe('nexuszero-thread-113.html');
   });
 
   it('numbers pages only when there is more than one', () => {
     expect(captureFileName('113', 'png', { index: 0, total: 1 })).toBe(
-      'longwhile-thread-113.png',
+      'nexuszero-thread-113.png',
     );
     expect(captureFileName('113', 'png', { index: 1, total: 3 })).toBe(
-      'longwhile-thread-113-2.png',
+      'nexuszero-thread-113-2.png',
     );
   });
 
   it('drops characters that do not belong in a file name', () => {
-    expect(captureFileName('../1/2', 'png')).toBe('longwhile-thread-12.png');
+    expect(captureFileName('../1/2', 'png')).toBe('nexuszero-thread-12.png');
   });
 });
 
