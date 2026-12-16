@@ -59,26 +59,12 @@ describe('<PwaBanners />', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
-  it('offers install from the second visit and starts the platform flow', () => {
+  it('does not offer to install the app on later visits', () => {
     secondVisit();
     render(<PwaBanners />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Install' }));
-
-    expect(installState.start).toHaveBeenCalledWith('ios');
-  });
-
-  it('remembers that the install banner was dismissed', () => {
-    secondVisit();
-    const { unmount } = render(<PwaBanners />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
     expect(screen.queryByRole('status')).toBeNull();
-    unmount();
-
-    secondVisit();
-    render(<PwaBanners />);
-    expect(screen.queryByRole('status')).toBeNull();
+    expect(installState.start).not.toHaveBeenCalled();
   });
 
   it('shows nothing when the app is already installed', () => {
@@ -89,7 +75,7 @@ describe('<PwaBanners />', () => {
     expect(screen.queryByRole('status')).toBeNull();
   });
 
-  it('puts the update notice above everything else', () => {
+  it('shows the update notice until it is dismissed', () => {
     secondVisit();
     render(<PwaBanners />);
 
@@ -98,13 +84,12 @@ describe('<PwaBanners />', () => {
     });
 
     expect(screen.getByText('A new version is available')).toBeTruthy();
-    expect(screen.queryByText('Install the app')).toBeNull();
 
     act(() => {
       dismissUpdateNotice();
     });
 
-    expect(screen.getByText('Install the app')).toBeTruthy();
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('nudges an installed app to turn on notifications', () => {

@@ -11,7 +11,6 @@ import HomeIcon from '@/material-icons/400-24px/home-fill.svg?react';
 import { fetchAnnouncements } from 'mastodon/actions/announcements';
 import { NewPostsPill } from 'mastodon/components/new_posts_pill';
 import { NotSignedInIndicator } from 'mastodon/components/not_signed_in_indicator';
-import { DesktopPromoCard } from 'mastodon/features/pwa/components/desktop_promo_card';
 import { AnnouncementsButton, AnnouncementsPanel } from 'mastodon/features/getting_started/components/announcements_toggle';
 import { identityContextPropShape, withIdentity } from 'mastodon/identity_context';
 import { criticalUpdatesPending } from 'mastodon/initial_state';
@@ -118,10 +117,6 @@ class HomeTimeline extends PureComponent {
 
     if (criticalUpdatesPending) {
       banners.push(<CriticalUpdateBanner key='critical-update-banner' />);
-    }
-
-    if (signedIn) {
-      banners.push(<DesktopPromoCard key='desktop-promo' />);
     }
 
     const hidden = this.context.hidden;

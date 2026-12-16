@@ -13,29 +13,15 @@ import {
   subscribeUpdate,
 } from '../app_update';
 import {
-  countVisit,
-  dismissInstallBanner,
   dismissPushHint,
-  isInstallBannerDismissed,
   isPushHintDismissed,
   isStandalone,
-  shouldShowInstallBanner,
   shouldShowPushHint,
 } from '../install_prompt';
-import { useInstallMode, useStartInstall } from '../use_install';
 import { useRecordInstall } from '../use_record_install';
 
 const messages = defineMessages({
   dismiss: { id: 'pwa.dismiss', defaultMessage: 'Dismiss' },
-  installTitle: {
-    id: 'pwa.install_banner.title',
-    defaultMessage: 'Install the app',
-  },
-  installHint: {
-    id: 'pwa.install_banner.hint',
-    defaultMessage: 'Open it from your home screen — no app store needed.',
-  },
-  installAction: { id: 'pwa.install_banner.action', defaultMessage: 'Install' },
   pushTitle: {
     id: 'pwa.push_hint.title',
     defaultMessage: 'Turn on notifications',
@@ -97,30 +83,13 @@ const Banner: React.FC<{
 
 export const PwaBanners: React.FC = () => {
   const intl = useIntl();
-  const mode = useInstallMode();
-  const startInstall = useStartInstall();
   useRecordInstall();
   const update = useSyncExternalStore(
     subscribeUpdate,
     getAvailableUpdate,
     getNoUpdate,
   );
-  const [visits] = useState(countVisit);
-  const [installDismissed, setInstallDismissed] = useState(
-    isInstallBannerDismissed,
-  );
   const [pushDismissed, setPushDismissed] = useState(isPushHintDismissed);
-
-  const handleDismissInstall = useCallback(() => {
-    dismissInstallBanner();
-    setInstallDismissed(true);
-  }, []);
-
-  const handleInstall = useCallback(() => {
-    void startInstall(mode).then(() => {
-      setInstallDismissed(isInstallBannerDismissed());
-    });
-  }, [mode, startInstall]);
 
   const handleDismissPush = useCallback(() => {
     dismissPushHint();
@@ -164,18 +133,6 @@ export const PwaBanners: React.FC = () => {
         action={intl.formatMessage(messages.pushAction)}
         onAction={handleOpenPushSettings}
         onDismiss={handleDismissPush}
-      />
-    );
-  }
-
-  if (shouldShowInstallBanner({ mode, dismissed: installDismissed, visits })) {
-    return (
-      <Banner
-        title={intl.formatMessage(messages.installTitle)}
-        hint={intl.formatMessage(messages.installHint)}
-        action={intl.formatMessage(messages.installAction)}
-        onAction={handleInstall}
-        onDismiss={handleDismissInstall}
       />
     );
   }
