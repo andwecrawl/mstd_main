@@ -42,12 +42,25 @@ body.app-body.layout-single-column {
     var(--background-color) #{$surface-soft},
     transparent
   );
+  --nz-header-surface: var(--nz-surface);
 
   .columns-area__panels__main,
   .tabs-bar__wrapper,
   .column-header,
   .ui__navigation-bar {
     background-color: var(--nz-surface);
+  }
+
+  .column-header__wrapper:has(.notification__tabs-wrapper) {
+    background-color: var(--nz-header-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    .column-header,
+    .notification__tabs-wrapper,
+    .notification__filter-bar {
+      background-color: transparent;
+    }
   }
 
   .columns-area__panels__pane__inner {
@@ -225,6 +238,12 @@ body.app-body.layout-messages.layout-single-column {
 }
 
 body.app-body.theme-mastodon-light {
+  --nz-header-surface: color-mix(
+    in srgb,
+    var(--background-color) 20%,
+    transparent
+  );
+
   // 본문 배경 위에 겹치는 상단 헤더는 더 옅게 칠한다.
   .tabs-bar__wrapper,
   .column-header {
@@ -319,6 +338,12 @@ body.app-body.theme-mastodon-light.layout-multiple-columns {
 }
 
 body.app-body.theme-mastodon-bird-ui-light {
+  --nz-header-surface: color-mix(
+    in srgb,
+    var(--background-color) 40%,
+    transparent
+  );
+
   .tabs-bar__wrapper,
   .column-header {
     background-color: color-mix(
