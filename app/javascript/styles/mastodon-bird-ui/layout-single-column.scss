@@ -201,7 +201,7 @@ $lw-light-selector: 'body.theme-mastodon-bird-ui-light' !default;
   --badges-distance-from-edge: 12px;
 
   /* Misc */
-  --active-header-box-shadow: 0 1px 0 rgba(140, 141, 255, .3);
+  --active-header-box-shadow: 0 1px 0 rgba(153, 153, 153, .3);
   --active-header-radial-gradient: radial-gradient(ellipse, rgba(#{$lw-header-glow}, .23) 0, rgba(#{$lw-header-glow}, 0) 60%);
   --compose-form-linear-gradient: linear-gradient(180deg, rgba(30, 32, 40, 1) 0%, rgba(30, 32, 40, 1) 53%, rgba(30, 32, 40, 0.8141631652661064) 76%, rgba(30, 32, 40, 0.7077205882352942) 87%, rgba(30, 32, 40, 0.458420868347339) 97%, rgba(30, 32, 40, 0) 100%);
 
@@ -1770,7 +1770,7 @@ body.embed .activity-stream .entry {
 body.embed>.activity-stream {
   backface-visibility: hidden;
   /* stylelint-disable-next-line */
-  background: #313543 !important;
+  background: #353535 !important;
   border: 1px solid var(--color-border);
   border-radius: 10px;
   overflow: hidden;
@@ -2577,12 +2577,6 @@ body.embed .detailed-status__meta .detailed-status__link .fa-retweet,
   order: 3;
 }
 
-/* Hide the character in between Joined label */
-.layout-single-column .account__header__bio .account__header__fields dl:first-of-type::before,
-.layout-single-column .account__header__bio .account__header__fields dl:first-of-type::after {
-  display: none;
-}
-
 /* Make full width... */
 /* stylelint-disable no-duplicate-selectors */
 .layout-single-column .account__header__bio .account__header__fields dl {
@@ -3001,7 +2995,7 @@ body.embed .button.logo-button:hover,
 
 .layout-single-column .detailed-status__action-bar .icon-button::after,
 .layout-single-column .status__action-bar .icon-button::after {
-  background-color: rgba(96, 105, 132, .15);
+  background-color: rgba(105, 105, 105, .15);
   border-radius: 50%;
   content: '';
   height: 36px;
@@ -4651,7 +4645,7 @@ screen and (device-width: 430px) and (device-height: 932px) and (min-resolution:
 /* Embeds outside Mastodon */
 body.embed {
   /* stylelint-disable-next-line */
-  background-color: #0e1014 !important;
+  background-color: #101010 !important;
   /* Make sure with !important */
   /* stylelint-disable-next-line */
   border: 0;

@@ -3264,6 +3264,11 @@ $lw-dropdown-shadow-out: -40px;
     padding: 0;
   }
 
+  body.layout-multiple-columns .columns-area {
+    width: calc(100% - 40px);
+    margin-inline: 20px;
+  }
+
   .column,
   .drawer {
     flex: 0 0 auto;
@@ -3446,7 +3451,7 @@ $ui-navigation-bar-height: 54px;
 
     &.active {
       background: transparent;
-      color: var(--brand-color, var(--accent-color, #6364ff));
+      color: var(--brand-color, var(--accent-color, #797979));
     }
   }
 }
@@ -4081,14 +4086,14 @@ $ui-navigation-bar-height: 54px;
   cursor: pointer;
 
   &:hover {
-    border-color: var(--brand-color, var(--accent-color, #6364ff));
+    border-color: var(--brand-color, var(--accent-color, #797979));
   }
 }
 
 .navigation-panel__account-switch-icon {
   width: 32px;
   height: 32px;
-  color: var(--brand-color, var(--accent-color, #6364ff));
+  color: var(--brand-color, var(--accent-color, #797979));
 }
 
 .navigation-panel__account-switch-label {
@@ -12742,14 +12747,14 @@ div.compose-panel .account__bio {
     }
 
     &--primary {
-      background: var(--button-primary-bg, #2eb2ff);
+      background: var(--button-primary-bg, #6b6b6b);
       color: #fff;
 
       &:hover:not(:disabled),
       &:focus-visible:not(:disabled) {
         background: color-mix(
           in srgb,
-          var(--button-primary-bg, #2eb2ff) 93%,
+          var(--button-primary-bg, #6b6b6b) 93%,
           #000000 7%
         );
       }
@@ -15868,24 +15873,7 @@ body.layout-single-column
   }
 }
 
-body.layout-single-column .button.follow-button--following {
-  background-color: transparent;
-  border: 1px solid
-    var(--color-button-border, var(--color-border, $ui-base-lighter-color));
-
-  color: var(--color-topaz, #{$primary-text-color});
-
-  &:hover,
-  &:focus-visible {
-    background-color: color-mix(
-      in srgb,
-      var(--color-brand-longwhile-danger, #{$error-value-color}) 12%,
-      transparent
-    );
-    border-color: var(--color-brand-longwhile-danger, #{$error-value-color});
-    color: var(--color-brand-longwhile-danger, #{$error-value-color});
-  }
-
+body.app-body .button.follow-button--following {
   .follow-button__labels {
     display: grid;
     place-items: center;
@@ -15908,6 +15896,25 @@ body.layout-single-column .button.follow-button--following {
     .follow-button__labels__hover {
       visibility: visible;
     }
+  }
+}
+
+body.layout-single-column .button.follow-button--following {
+  background-color: transparent;
+  border: 1px solid
+    var(--color-button-border, var(--color-border, $ui-base-lighter-color));
+
+  color: var(--color-topaz, #{$primary-text-color});
+
+  &:hover,
+  &:focus-visible {
+    background-color: color-mix(
+      in srgb,
+      var(--color-brand-longwhile-danger, #{$error-value-color}) 12%,
+      transparent
+    );
+    border-color: var(--color-brand-longwhile-danger, #{$error-value-color});
+    color: var(--color-brand-longwhile-danger, #{$error-value-color});
   }
 }
 

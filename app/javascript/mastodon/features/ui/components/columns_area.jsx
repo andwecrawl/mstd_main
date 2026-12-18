@@ -111,7 +111,7 @@ export default class ColumnsArea extends ImmutablePureComponent {
   handleChildrenContentChange() {
     if (!this.props.singleColumn) {
       const modifier = this.isRtlLayout ? -1 : 1;
-      scrollRight(this.node, (this.node.scrollWidth - window.innerWidth) * modifier);
+      scrollRight(this.node, (this.node.scrollWidth - this.node.clientWidth) * modifier);
     }
   }
 
@@ -120,7 +120,27 @@ export default class ColumnsArea extends ImmutablePureComponent {
   };
 
   setRef = (node) => {
+    this.node?.removeEventListener('wheel', this.handleWheel);
     this.node = node;
+    node?.addEventListener('wheel', this.handleWheel, { passive: false });
+  };
+
+  handleWheel = (event) => {
+    const area = this.node;
+    if (
+      !area ||
+      this.props.isModalOpen ||
+      (!event.shiftKey && event.target !== area) ||
+      event.deltaY === 0 ||
+      area.scrollWidth <= area.clientWidth
+    ) return;
+
+    let distance = event.deltaY;
+    if (event.deltaMode === 1) distance *= 40;
+    if (event.deltaMode === 2) distance *= area.clientWidth;
+
+    event.preventDefault();
+    area.scrollLeft += distance;
   };
 
   renderLoading = columnId => () => {

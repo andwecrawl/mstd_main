@@ -2412,7 +2412,7 @@ $backdrop-blur-filter: blur(10px) saturate(180%) contrast(75%) brightness(70%);
     }
 
     &--wordmark-dark {
-      background: #15181e;
+      background: #181818;
       color: $white;
     }
 
@@ -2620,15 +2620,15 @@ $backdrop-blur-filter: blur(10px) saturate(180%) contrast(75%) brightness(70%);
     line-height: 1;
 
     &--dark {
-      border-color: #2f3943;
-      background: #15202b;
+      border-color: #383838;
+      background: #1f1f1f;
       color: #e7e9ea;
     }
 
     &--light {
-      border-color: #cfd9de;
+      border-color: #d7d7d7;
       background: #fff;
-      color: #0f1419;
+      color: #131313;
     }
   }
 
@@ -2879,7 +2879,7 @@ body .text-color-palette {
   overflow: hidden;
 
   &--dark {
-    background: #15181e;
+    background: #181818;
   }
 
   &--light {

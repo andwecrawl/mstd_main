@@ -1,0 +1,365 @@
+@use 'variables' as *;
+
+$nz-light-themes: 'mastodon-light', 'mastodon-bird-ui-light';
+$nz-dark-themes: 'default', 'mastodon-bird-ui-dark';
+
+body.app-body.layout-single-column {
+  @media screen and (min-width: $no-gap-breakpoint) {
+    .columns-area__panels {
+      --nz-single-column-width: calc(
+        var(--width-side-panel, 285px) + var(--width-main-panel, 600px) +
+          var(--width-compose-panel, 285px) + 32px
+      );
+
+      box-sizing: border-box;
+      justify-content: flex-start;
+      padding-inline-start: max(
+        0px,
+        calc((100% - var(--nz-single-column-width)) / 2)
+      );
+    }
+  }
+}
+
+@mixin nz-background($image, $surface: 82%, $surface-soft: 60%) {
+  background-image: url($image);
+  background-attachment: fixed;
+  background-position: center;
+  background-size: 100% 100%;
+
+  @media screen and (max-width: $no-gap-breakpoint - 1px) {
+    background-size: max(104vw, 185vh) auto;
+  }
+
+  // 이미지 위에서도 글자를 읽을 수 있도록 테마 배경색을 반투명하게 깐다.
+  --nz-surface: color-mix(
+    in srgb,
+    var(--background-color) #{$surface},
+    transparent
+  );
+  --nz-surface-soft: color-mix(
+    in srgb,
+    var(--background-color) #{$surface-soft},
+    transparent
+  );
+
+  .columns-area__panels__main,
+  .tabs-bar__wrapper,
+  .column-header,
+  .ui__navigation-bar {
+    background-color: var(--nz-surface);
+  }
+
+  .columns-area__panels__pane__inner {
+    background-color: var(--nz-surface-soft);
+  }
+
+  .empty-column-indicator {
+    background-color: transparent;
+  }
+
+  &.layout-multiple-columns {
+    .column {
+      background-color: color-mix(in srgb, var(--nz-surface) 75%, transparent);
+      background-clip: content-box;
+    }
+
+    .drawer__pager {
+      background-color: color-mix(
+        in srgb,
+        var(--nz-surface-soft) 75%,
+        transparent
+      );
+    }
+
+    .drawer__inner {
+      background: transparent;
+    }
+  }
+
+  // 글쓰기 패널의 계정 줄은 원래 바탕이 없어 이미지 위에 글자가 바로 올라간다.
+  // 위아래 검색창·글쓰기 카드와 같은 카드 모양으로 맞춘다.
+  .compose-panel .navigation-bar {
+    position: relative;
+    padding: 8px 12px;
+    border: 1px solid var(--background-border-color);
+    border-bottom: 0;
+    border-radius: 4px;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    background: var(--color-bg-compose-form, var(--input-background-color));
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      inset-inline: -1px;
+      height: var(--compose-form-gap);
+      border-inline: 1px solid var(--background-border-color);
+      background: inherit;
+      pointer-events: none;
+    }
+  }
+
+  .compose-panel .reply-indicator,
+  .compose-panel .compose-form__reply-mentions {
+    position: relative;
+    background: var(--color-bg-compose-form, var(--input-background-color));
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      height: 12px;
+      background: inherit;
+      pointer-events: none;
+    }
+  }
+
+  .compose-panel .compose-form__reply-mentions::after {
+    height: 8px;
+  }
+
+  .compose-panel .compose-form__highlightable {
+    border-top: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  .compose-panel .compose-form {
+    --compose-form-gap: 12px;
+  }
+
+  // 데스크톱에서는 컬럼 사이에 16px gap이 있어 그 틈으로 이미지가 그대로 보인다.
+  // 레이아웃은 그대로 두고, 본문 컬럼 양옆에 사이드 패널과 같은 색을 그림자로 채운다.
+  @media screen and (min-width: $no-gap-breakpoint) {
+    .columns-area__panels__main {
+      box-shadow:
+        -16px 0 var(--nz-surface-soft),
+        16px 0 var(--nz-surface-soft);
+    }
+  }
+}
+
+@each $theme in $nz-light-themes {
+  body.app-body.theme-#{$theme} {
+    // 밝은 테마는 이미지가 더 잘 비치도록 어두운 테마보다 투명하게 깐다.
+    @include nz-background(
+      '@/images/backgrounds/background_light.webp',
+      $surface: 70%,
+      $surface-soft: 45%
+    );
+
+    &.layout-multiple-columns {
+      .drawer__header {
+        background: var(--nz-surface);
+      }
+    }
+  }
+}
+
+@each $theme in $nz-dark-themes {
+  body.app-body.theme-#{$theme} {
+    @include nz-background('@/images/backgrounds/background_dark.webp');
+  }
+}
+
+body.app-body.theme-mastodon-bird-ui-light.layout-multiple-columns {
+  .column,
+  .drawer__header,
+  .drawer__pager,
+  .drawer > .search {
+    background-color: color-mix(
+      in srgb,
+      var(--background-color) 40%,
+      transparent
+    );
+  }
+
+  .column {
+    border-right-color: transparent;
+  }
+
+  .drawer > .search {
+    border: 0;
+    border-radius: 32px;
+
+    .search__input {
+      border: 0;
+    }
+  }
+
+  .drawer__inner {
+    .compose-form__highlightable,
+    .compose-form__autosuggest-wrapper,
+    .compose-form__buttons-wrapper,
+    .autosuggest-textarea__textarea,
+    .spoiler-input__input {
+      background: transparent;
+    }
+  }
+}
+
+body.app-body.theme-mastodon-bird-ui-light.layout-single-column,
+body.app-body.theme-mastodon-bird-ui-dark.layout-single-column {
+  @media screen and (min-width: $no-gap-breakpoint) {
+    &:not(.layout-messages) .columns-area__panels__main {
+      max-width: var(--width-main-panel);
+      padding-inline: 0;
+    }
+
+    .compose-panel {
+      box-sizing: border-box;
+      padding-inline-end: 16px;
+    }
+  }
+}
+
+body.app-body.layout-messages.layout-single-column {
+  @media screen and (min-width: $no-gap-breakpoint) {
+    .columns-area__panels__main {
+      padding-inline: 0;
+    }
+  }
+}
+
+body.app-body.theme-mastodon-light {
+  // 본문 배경 위에 겹치는 상단 헤더는 더 옅게 칠한다.
+  .tabs-bar__wrapper,
+  .column-header {
+    background-color: color-mix(
+      in srgb,
+      var(--background-color) 20%,
+      transparent
+    );
+  }
+
+  // 검색창 바깥 틀과 입력칸에 모두 테두리가 있어 박스가 이중으로 보인다.
+  .compose-panel .search__input {
+    border: 0;
+  }
+
+  // 글쓰기 패널의 카드들은 본문 컬럼과 같은 투명도로 맞추고,
+  // 왼쪽 여백은 내비게이션 메뉴 항목(패널 끝에서 10px)과 같게 둔다.
+  .compose-panel {
+    box-sizing: border-box;
+    padding-inline-start: 10px;
+
+    .search,
+    .navigation-bar,
+    .reply-indicator,
+    .compose-form__reply-mentions,
+    .compose-form__highlightable {
+      background: color-mix(in srgb, var(--background-color) 45%, transparent);
+    }
+
+    .search {
+      border-radius: 32px;
+    }
+
+    .autosuggest-textarea__textarea {
+      background: transparent;
+    }
+  }
+
+  // 마스토돈 밝음은 Bird UI 변수가 없어 --color-on-brand가 검정으로 대체된다.
+  // 브랜드색이 진한 회색(#333)이라 그 위 글자(팔로우 해제 확인 버튼 등)는 흰색이어야 한다.
+  --color-on-brand: #fff;
+
+  // 프로필 헤더 버튼은 한참 규칙(components.scss)에서 color: inherit라 검정이 된다.
+  // 채워진 버튼(팔로우·맞팔로우)만 브랜드색 위 글자색으로 되돌린다. 외곽선 버튼(팔로잉)은 그대로.
+  .account__header__tabs__buttons
+    .button:not(.button-secondary, :has(.loading-indicator)) {
+    color: var(--color-on-brand);
+  }
+
+  // 맞팔로우·나를 팔로우함 태그: 기본값인 검정 반투명+블러 위에 회색 글자라 읽기 어렵다.
+  // Bird UI 밝음처럼 밝은 회색 바탕에 진한 글자로 맞춘다.
+  .relationship-tag,
+  .account__header__tabs__name .relationship-tag {
+    background: #ebebeb;
+    backdrop-filter: none;
+    color: #333;
+  }
+}
+
+body.app-body.theme-mastodon-light.layout-multiple-columns {
+  .dm-message--mine {
+    --color-sent-message-text: #fff;
+  }
+
+  .column,
+  .drawer__header,
+  .drawer__pager,
+  .drawer > .search {
+    background-color: color-mix(
+      in srgb,
+      var(--background-color) 40%,
+      transparent
+    );
+  }
+
+  .drawer > .search {
+    border: 0;
+    border-radius: 32px;
+
+    .search__input {
+      border: 0;
+    }
+  }
+
+  .drawer__inner {
+    .compose-form__highlightable,
+    .autosuggest-textarea__textarea,
+    .spoiler-input__input {
+      background: transparent;
+    }
+  }
+}
+
+body.app-body.theme-mastodon-bird-ui-light {
+  .tabs-bar__wrapper,
+  .column-header {
+    background-color: color-mix(
+      in srgb,
+      var(--background-color) 40%,
+      transparent
+    );
+  }
+}
+
+// Bird UI 테마의 검색창·글쓰기 카드는 테두리 없이 면으로만 구분하므로 계정 카드도 맞춘다.
+body.app-body.theme-mastodon-bird-ui-light,
+body.app-body.theme-mastodon-bird-ui-dark {
+  .compose-panel .navigation-bar {
+    border-color: transparent;
+  }
+}
+
+body.app-body.layout-multiple-columns {
+  .drawer__inner .navigation-bar {
+    padding-inline: 12px;
+  }
+
+  .drawer > .search {
+    width: calc(100% - 16px);
+    margin-inline: 8px;
+  }
+
+  .drawer__pager {
+    margin-inline: 12px;
+  }
+
+  .drawer__inner .compose-form {
+    padding-inline: 0;
+  }
+}
+
+// 팔로우 버튼은 관계 정보를 받기 전까지 채워진 버튼 안에 로딩 표시를 띄운다(follow_button.tsx).
+// 브랜드색이 진한 회색이라 새로고침 때마다 검은 박스가 번쩍이므로, 로딩 중에는 외곽선 버튼처럼 보이게 한다.
+body.app-body .account__header__tabs__buttons .button:has(.loading-indicator) {
+  border-color: var(--background-border-color);
+  background: transparent;
+  color: var(--color-dim);
+}

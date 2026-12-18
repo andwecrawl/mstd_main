@@ -723,8 +723,10 @@ body.admin .flash-message:not(.warning, .alert) {
 }
 
 body.admin .react-toggle--checked .react-toggle-track,
+body.admin .react-toggle.react-toggle--checked:hover:not(.react-toggle--disabled)
+  .react-toggle-track,
 body.admin .simple_form .input.boolean.lw-switch input[type='checkbox']:checked {
-  background: $lw-set-brand;
+  background: var(--color-brand-longwhile-danger, #{$error-value-color});
 }
 
 body.admin .simple_form input:is([type='checkbox'], [type='radio']),

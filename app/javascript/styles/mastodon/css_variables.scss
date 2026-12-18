@@ -53,9 +53,9 @@
   --error-background-color: var(--color-brand-longwhile-danger-hover, #{darken($error-red, 16%)});
   --error-active-background-color: var(--color-brand-longwhile-danger, #{darken($error-red, 12%)});
   --on-error-color: #fff;
-  --rich-text-container-color: rgb(24, 64, 87);
-  --rich-text-text-color: rgb(175, 226, 255);
-  --rich-text-decorations-color: rgb(58, 98, 128);
+  --rich-text-container-color: rgb(60, 60, 60);
+  --rich-text-text-color: rgb(219, 219, 219);
+  --rich-text-decorations-color: rgb(94, 94, 94);
   --input-placeholder-color: #{$dark-text-color};
   --input-background-color: var(--color-bg-compose-form, rgb(14, 14, 16));
   --on-input-color: #{$secondary-text-color};

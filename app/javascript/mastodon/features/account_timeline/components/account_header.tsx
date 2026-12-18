@@ -43,7 +43,6 @@ import {
 } from 'mastodon/components/counters';
 import { Dropdown } from 'mastodon/components/dropdown_menu';
 import { FollowButton } from 'mastodon/components/follow_button';
-import { FormattedDateWrapper } from 'mastodon/components/formatted_date';
 import { Icon } from 'mastodon/components/icon';
 import { IconButton } from 'mastodon/components/icon_button';
 import { MENU_ICONS } from 'mastodon/components/menu_icons';
@@ -864,65 +863,56 @@ export const AccountHeader: React.FC<{
                   />
                 )}
 
-                <div className='account__header__fields'>
-                  <dl>
-                    <dt>
-                      <FormattedMessage
-                        id='account.joined_short'
-                        defaultMessage='Joined'
-                      />
-                    </dt>
-                    <dd>
-                      <FormattedDateWrapper
-                        value={account.created_at}
-                        year='numeric'
-                        month='short'
-                        day='2-digit'
-                      />
-                    </dd>
-                  </dl>
-
-                  {fields.map((pair, i) => (
-                    <dl
-                      key={i}
-                      className={classNames({
-                        verified: pair.verified_at,
-                      })}
-                    >
-                      <dt
-                        dangerouslySetInnerHTML={{
-                          __html: pair.name_emojified,
-                        }}
-                        title={pair.name}
-                        className='translate'
-                      />
-
-                      <dd className='translate' title={pair.value_plain ?? ''}>
-                        {pair.verified_at && (
-                          <span
-                            title={intl.formatMessage(messages.linkVerifiedOn, {
-                              date: intl.formatDate(
-                                pair.verified_at,
-                                dateFormatOptions,
-                              ),
-                            })}
-                          >
-                            <Icon
-                              id='check'
-                              icon={CheckIcon}
-                              className='verified__mark'
-                            />
-                          </span>
-                        )}{' '}
-                        <span
+                {fields.length > 0 && (
+                  <div className='account__header__fields'>
+                    {fields.map((pair, i) => (
+                      <dl
+                        key={i}
+                        className={classNames({
+                          verified: pair.verified_at,
+                        })}
+                      >
+                        <dt
                           dangerouslySetInnerHTML={{
-                            __html: pair.value_emojified,
+                            __html: pair.name_emojified,
                           }}
+                          title={pair.name}
+                          className='translate'
                         />
-                      </dd>
-                    </dl>
-                  ))}
-                </div>
+
+                        <dd
+                          className='translate'
+                          title={pair.value_plain ?? ''}
+                        >
+                          {pair.verified_at && (
+                            <span
+                              title={intl.formatMessage(
+                                messages.linkVerifiedOn,
+                                {
+                                  date: intl.formatDate(
+                                    pair.verified_at,
+                                    dateFormatOptions,
+                                  ),
+                                },
+                              )}
+                            >
+                              <Icon
+                                id='check'
+                                icon={CheckIcon}
+                                className='verified__mark'
+                              />
+                            </span>
+                          )}{' '}
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: pair.value_emojified,
+                            }}
+                          />
+                        </dd>
+                      </dl>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className='account__header__extra__links'>

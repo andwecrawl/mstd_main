@@ -11,6 +11,11 @@
 
 html {
   scrollbar-gutter: stable;
+
+  &:has(> body.app-body.layout-multiple-columns) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
 }
 
 @media (display-mode: standalone), (display-mode: fullscreen) {

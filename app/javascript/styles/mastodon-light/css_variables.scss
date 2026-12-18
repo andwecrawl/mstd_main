@@ -20,9 +20,9 @@ body {
   --background-color-tint: color-mix(in srgb, var(--color-bg, #fff) 80%, transparent);
   --background-filter: blur(10px);
   --color-noti-hover: #{color.adjust($ui-base-color, $alpha: -0.65)};
-  --rich-text-container-color: rgb(216, 243, 255);
-  --rich-text-text-color: rgb(47, 80, 114);
-  --rich-text-decorations-color: rgb(175, 226, 255);
+  --rich-text-container-color: rgb(239, 239, 239);
+  --rich-text-text-color: rgb(78, 78, 78);
+  --rich-text-decorations-color: rgb(219, 219, 219);
   --input-placeholder-color: #{color.adjust($dark-text-color, $alpha: -0.5)};
   --input-background-color: var(--color-bg-compose-form, #{darken($ui-base-color, 10%)});
   --account-switcher-manage-overlay: rgba(0, 0, 0, 0.4);
