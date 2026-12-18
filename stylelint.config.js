@@ -31,6 +31,15 @@ module.exports = {
   },
   overrides: [
     {
+      files: ['app/javascript/styles/mastodon/lw_settings.scss'],
+      rules: {
+        'selector-pseudo-element-no-unknown': [
+          true,
+          { ignorePseudoElements: ['picker', 'picker-icon', 'checkmark'] },
+        ],
+      },
+    },
+    {
       'files': ['app/javascript/styles/entrypoints/mailer.scss'],
       rules: {
         'property-no-unknown': [
