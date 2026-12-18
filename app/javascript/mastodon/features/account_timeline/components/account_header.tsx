@@ -863,7 +863,7 @@ export const AccountHeader: React.FC<{
                   />
                 )}
 
-                {fields.length > 0 && (
+                {fields.size > 0 && (
                   <div className='account__header__fields'>
                     {fields.map((pair, i) => (
                       <dl
