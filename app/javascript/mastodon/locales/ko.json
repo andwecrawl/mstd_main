@@ -1206,7 +1206,7 @@
   "server_banner.about_active_users": "30일 동안 이 서버를 사용한 사람들 (월간 활성 이용자)",
   "server_banner.active_users": "활성 사용자",
   "server_banner.administered_by": "관리자:",
-  "server_banner.is_one_of_many": "{domain}은 크레페 한참(@longwhile) 커미션으로 설치된 서버입니다.",
+  "server_banner.is_one_of_many": "{domain}은 한참 에디션 기반으로 설치된 서버입니다.",
   "server_banner.server_stats": "서버 통계:",
   "sign_in_banner.create_account": "계정 생성",
   "sign_in_banner.follow_anyone": "올리는 모든 게시물은 별도의 설정 없이도 서버 구성원에게만 공개됩니다.",

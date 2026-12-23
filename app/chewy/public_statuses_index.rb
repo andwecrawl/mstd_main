@@ -284,7 +284,7 @@ class PublicStatusesIndex < Chewy::Index
       field(:social, type: 'text', analyzer: 'social_media', search_analyzer: 'search_query')
     end
     
-    field(:tags, type: 'text', analyzer: 'hashtag', value: ->(status) { status.tags.map(&:display_name) })
+    field(:tags, type: 'text', analyzer: 'hashtag', value: ->(status) { status.tags.indexable.map(&:display_name) })
     
     field(:language, type: 'keyword')
     

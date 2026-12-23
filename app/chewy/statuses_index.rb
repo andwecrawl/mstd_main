@@ -312,7 +312,7 @@ class StatusesIndex < Chewy::Index
       field(:personal, type: 'text', analyzer: 'personal_search', search_analyzer: 'search_query')
     end
     
-    field(:tags, type: 'text', analyzer: 'hashtag', value: ->(status) { status.tags.map(&:display_name) })
+    field(:tags, type: 'text', analyzer: 'hashtag', value: ->(status) { status.tags.indexable.map(&:display_name) })
     
     field(:searchable_by, type: 'long', value: ->(status) { status.searchable_by })
     
